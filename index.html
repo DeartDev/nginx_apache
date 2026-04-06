@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx vs Apache - Guía Definitiva</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="logo">&lt;nginx_APACHE&gt;</a>
+            <button class="hamburger" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <button class="close-menu" aria-label="Cerrar menú">&times;</button>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nginx">¿Qué es Nginx?</a></li>
+                <li><a href="#apache">¿Qué es Apache?</a></li>
+                <li><a href="#comparativa">Comparativa</a></li>
+                <li><a href="#configuracion">Configuración</a></li>
+                <li><a href="#casos-uso">Casos de Uso</a></li>
+                <li><a href="#errores">Errores</a></li>
+                <li><a href="#seguridad">Seguridad</a></li>
+                <li><a href="#optimizacion">Optimización</a></li>
+                <li><a href="#comandos">Comandos</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="typing-effect">$ nginx_vs_apache --guide</h1>
+            <p class="subtitle">Tu guía completa para dominar los servidores web</p>
+            <a href="#nginx" class="cta-button">Comenzar <span class="cursor">↓</span></a>
+        </div>
+        <div class="hero-decoration">
+            <div class="terminal-line">root@server:~$ <span class="highlight">./init_guide.sh</span></div>
+            <div class="terminal-line">&gt; Cargando contenido...</div>
+        </div>
+    </section>
+
+    <section id="nginx" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> ¿Qué es Nginx?</h2>
+            <div class="content-grid">
+                <div class="info-card">
+                    <h3>Definición</h3>
+                    <p>Nginx (engine-x) es un servidor web de alto rendimiento, asíncrono y basado en eventos. Fue creado por Igor Sysoev en 2002 y ahora es propiedad de F5 Networks. Es conocido por su estabilidad, configuración mínima y bajo consumo de recursos.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Historia</h3>
+                    <p>Desarrollado originalmente para resolver el problema C10K (manejar 10,000 conexiones simultáneas). Lanzado públicamente en 2004, se convirtió en una de las opciones más populares para servidores web de alto tráfico.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Características</h3>
+                    <ul>
+                        <li>Arquitectura event-driven</li>
+                        <li>Reverse proxy integrado</li>
+                        <li>Load balancer</li>
+                        <li>Cache HTTP</li>
+                        <li>WebSocket nativo</li>
+                        <li>SSL/TLS terminates</li>
+                    </ul>
+                </div>
+                <div class="code-card">
+                    <div class="code-header">
+                        <span class="lang-label">nginx</span>
+                        <button class="copy-btn" data-code="nginx-install">Copiar</button>
+                    </div>
+                    <pre><code id="nginx-install"># Ubuntu/Debian
+sudo apt update
+sudo apt install nginx
+
+# CentOS/RHEL
+sudo yum install nginx
+
+# Docker
+docker run -d -p 80:80 nginx</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="apache" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> ¿Qué es Apache?</h2>
+            <div class="content-grid">
+                <div class="info-card">
+                    <h3>Definición</h3>
+                    <p>Apache HTTP Server (httpd) es el servidor web de código abierto más utilizado del mundo. Desarrollado y mantenido por la Apache Software Foundation, es conocido por su flexibilidad y modularidad.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Historia</h3>
+                    <p>Lanzado en 1995, Apache fue creado a partir del código NCSA HTTPd. Durante años fue el servidor web dominante en internet, y sigue siendo ampliamente utilizado en hosting compartido.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Características</h3>
+                    <ul>
+                        <li>Arquitectura process/thread</li>
+                        <li>Soporte .htaccess</li>
+                        <li>Virtual Hosts</li>
+                        <li>mod_rewrite</li>
+                        <li>MPMs (Multi-Processing Modules)</li>
+                        <li>Gran cantidad de módulos</li>
+                    </ul>
+                </div>
+                <div class="code-card">
+                    <div class="code-header">
+                        <span class="lang-label">apache</span>
+                        <button class="copy-btn" data-code="apache-install">Copiar</button>
+                    </div>
+                    <pre><code id="apache-install"># Ubuntu/Debian
+sudo apt update
+sudo apt install apache2
+
+# CentOS/RHEL
+sudo yum install httpd
+
+# Docker
+docker run -d -p 80:80 httpd</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comparativa" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> Comparativa</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th class="nginx-col">Nginx</th>
+                            <th class="apache-col">Apache</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Arquitectura</td>
+                            <td class="nginx-col">Event-driven</td>
+                            <td class="apache-col">Process/Thread</td>
+                        </tr>
+                        <tr>
+                            <td>Rendimiento estático</td>
+                            <td class="nginx-col">⭐⭐⭐⭐⭐</td>
+                            <td class="apache-col">⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>Rendimiento dinámico</td>
+                            <td class="nginx-col">⭐⭐⭐⭐</td>
+                            <td class="apache-col">⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>Consumo RAM</td>
+                            <td class="nginx-col">Bajo</td>
+                            <td class="apache-col">Medio-Alto</td>
+                        </tr>
+                        <tr>
+                            <td>Soporte .htaccess</td>
+                            <td class="nginx-col">❌ No nativo</td>
+                            <td class="apache-col">✅ Sí</td>
+                        </tr>
+                        <tr>
+                            <td>WebSocket</td>
+                            <td class="nginx-col">✅ Nativo</td>
+                            <td class="apache-col">✅ Via módulo</td>
+                        </tr>
+                        <tr>
+                            <td>Configuración</td>
+                            <td class="nginx-col">Directivas</td>
+                            <td class="apache-col">Directivas + .htaccess</td>
+                        </tr>
+                        <tr>
+                            <td>Comunidad</td>
+                            <td class="nginx-col">⭐⭐⭐⭐</td>
+                            <td class="apache-col">⭐⭐⭐⭐⭐</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pros-cons-grid">
+                <div class="pros-card nginx-pros">
+                    <h3>Nginx - Pros</h3>
+                    <ul>
+                        <li>Manejo superior de conexiones simultáneas</li>
+                        <li>Menor consumo de memoria</li>
+                        <li>Excelente como proxy reverso</li>
+                        <li>SSL/TLS más rápido</li>
+                    </ul>
+                </div>
+                <div class="pros-card nginx-cons">
+                    <h3>Nginx - Contras</h3>
+                    <ul>
+                        <li>Sin soporte nativo para .htaccess</li>
+                        <li>Less modules disponibles</li>
+                        <li>Curva de aprendizaje para reglas de rewrite</li>
+                    </ul>
+                </div>
+                <div class="pros-card apache-pros">
+                    <h3>Apache - Pros</h3>
+                    <ul>
+                        <li>Soporte .htaccess</li>
+                        <li>Más módulos disponibles</li>
+                        <li>Mejor documentación</li>
+                        <li>Ideal para shared hosting</li>
+                    </ul>
+                </div>
+                <div class="pros-card apache-cons">
+                    <h3>Apache - Contras</h3>
+                    <ul>
+                        <li>Mayor consumo de recursos</li>
+                        <li>Performance menor con alto tráfico</li>
+                        <li>Configuración más compleja</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="configuracion" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> Configuración</h2>
+            
+            <div class="config-tabs">
+                <button class="tab-btn active" data-tab="nginx-config">Nginx</button>
+                <button class="tab-btn" data-tab="apache-config">Apache</button>
+            </div>
+
+            <div class="tab-content active" id="nginx-config">
+                <div class="config-section">
+                    <h3>Configuración básica de Nginx</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-basic">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-basic">user www-data;
+worker_processes auto;
+pid /run/nginx.pid;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    sendfile on;
+    tcp_nopush on;
+    tcp_nodelay on;
+    keepalive_timeout 65;
+    types_hash_max_size 2048;
+
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    server {
+        listen 80;
+        server_name ejemplo.com;
+        root /var/www/html;
+        index index.html index.htm;
+
+        location / {
+            try_files $uri $uri/ =404;
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Server Block (Virtual Host)</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">sites-available/ejemplo.com</span>
+                            <button class="copy-btn" data-code="nginx-server-block">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-server-block">server {
+    listen 80;
+    server_name ejemplo.com www.ejemplo.com;
+    root /var/www/ejemplo.com/html;
+    index index.php index.html;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/var/run/php/php-fpm.sock;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    location ~ /\.ht {
+        deny all;
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Proxy Reverso</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-proxy">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-proxy">server {
+    listen 80;
+    server_name api.ejemplo.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>SSL/TLS con Let's Encrypt</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx-ssl.conf</span>
+                            <button class="copy-btn" data-code="nginx-ssl">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-ssl">server {
+    listen 443 ssl http2;
+    server_name ejemplo.com;
+
+    ssl_certificate /etc/letsencrypt/live/ejemplo.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ejemplo.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers 'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256';
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+    }
+}
+
+server {
+    listen 80;
+    server_name ejemplo.com;
+    return 301 https://$host$request_uri;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="apache-config">
+                <div class="config-section">
+                    <h3>Configuración básica de Apache</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">httpd.conf</span>
+                            <button class="copy-btn" data-code="apache-basic">Copiar</button>
+                        </div>
+                        <pre><code id="apache-basic">ServerRoot "/etc/httpd"
+Listen 80
+
+LoadModule mpm_prefork_module modules/mod_mpm_prefork.so
+LoadModule authz_core_module modules/mod_authz_core.so
+LoadModule log_config_module modules/mod_log_config.so
+LoadModule mime_module modules/mod_mime.so
+LoadModule dir_module modules/mod_dir.so
+LoadModule rewrite_module modules/mod_rewrite.so
+
+User apache
+Group apache
+
+ServerAdmin admin@ejemplo.com
+ServerName ejemplo.com:80
+
+DocumentRoot "/var/www/html"
+
+&lt;Directory /&gt;
+    AllowOverride none
+    Require all denied
+&lt;/Directory&gt;
+
+&lt;Directory "/var/www/html"&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+&lt;/Directory&gt;
+
+ErrorLog "logs/error_log"
+LogLevel warn</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Virtual Host</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">conf.d/ejemplo.com.conf</span>
+                            <button class="copy-btn" data-code="apache-vhost">Copiar</button>
+                        </div>
+                        <pre><code id="apache-vhost">&lt;VirtualHost *:80&gt;
+    ServerName ejemplo.com
+    ServerAlias www.ejemplo.com
+    DocumentRoot /var/www/ejemplo.com/html
+
+    &lt;Directory /var/www/ejemplo.com/html&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog /var/log/httpd/ejemplo.com-error.log
+    CustomLog /var/log/httpd/ejemplo.com-access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>.htaccess (Rewrite URL)</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">.htaccess</span>
+                            <button class="copy-btn" data-code="apache-htaccess">Copiar</button>
+                        </div>
+                        <pre><code id="apache-htaccess"># Habilitar RewriteEngine
+RewriteEngine On
+RewriteBase /
+
+# Redireccionar HTTP a HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# URLs amigables
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?/$1 [L]
+
+# Proteger archivo sensible
+&lt;Files ".env"&gt;
+    Order allow,deny
+    Deny from all
+&lt;/Files&gt;
+
+# Comprimir recursos
+&lt;IfModule mod_deflate.c&gt;
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+&lt;/IfModule&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>SSL/TLS con Let's Encrypt</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">ssl.conf</span>
+                            <button class="copy-btn" data-code="apache-ssl">Copiar</button>
+                        </div>
+                        <pre><code id="apache-ssl">&lt;VirtualHost *:443&gt;
+    ServerName ejemplo.com
+    DocumentRoot /var/www/ejemplo.com/html
+
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/ejemplo.com/cert.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/ejemplo.com/privkey.pem
+    SSLCertificateChainFile /etc/letsencrypt/live/ejemplo.com/chain.pem
+
+    &lt;Directory /var/www/ejemplo.com/html&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="casos-uso" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> Casos de Uso</h2>
+            
+            <div class="use-case-grid">
+                <div class="use-case-card">
+                    <h3>🖥️ Cuándo usar Nginx</h3>
+                    <ul>
+                        <li>
+                            <strong>Microservicios</strong>
+                            <p>Perfecto para arquitecturas de microservicios debido a su eficiencia en manejo de conexiones.</p>
+                        </li>
+                        <li>
+                            <strong>Proxy Reverso</strong>
+                            <p>Ideal como frontend para distribuir solicitudes a múltiples backends.</p>
+                        </li>
+                        <li>
+                            <strong>Balanceador de Carga</strong>
+                            <p>Excelente para distribuir tráfico entre múltiples servidores.</p>
+                        </li>
+                        <li>
+                            <strong>Serving Estático</strong>
+                            <p>Maneja archivos estáticos (imágenes, videos, CSS, JS) de forma superior.</p>
+                        </li>
+                        <li>
+                            <strong>Alto Tráfico</strong>
+                            <p>Optimizado para miles de conexiones simultáneas con pocos recursos.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>🖥️ Cuándo usar Apache</h3>
+                    <ul>
+                        <li>
+                            <strong>Shared Hosting</strong>
+                            <p>Ideal gracias al soporte de .htaccess que permite a usuarios configurar su propio sitio.</p>
+                        </li>
+                        <li>
+                            <strong>Compatibilidad Legacy</strong>
+                            <p>Mejor compatibilidad con aplicaciones PHP legacy y configuraciones antiguas.</p>
+                        </li>
+                        <li>
+                            <strong>Requiere .htaccess</strong>
+                    <p>Necesitas usar archivos .htaccess para configuración por directorio.</p>
+                        </li>
+                        <li>
+                            <strong>Desarrollo Local</strong>
+                            <p>Configuración más sencilla para desarrolladores que necesitan cambios rápidos.</p>
+                        </li>
+                        <li>
+                            <strong>Gran Ecosistema de Módulos</strong>
+                            <p>Más módulos disponibles para funcionalidades específicas.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="use-case-card hybrid">
+                    <h3>🔄 Configuración Híbrida</h3>
+                    <p class="hybrid-desc">La mejor solución para muchos proyectos:</p>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">arquitectura</span>
+                        </div>
+                        <pre><code>[Usuario] → [Nginx:80/443] → [Apache:8080] → [PHP-FPM]
+                  |                    |
+            - SSL Termination      - .htaccess
+            - Serve Static         - PHP Apps
+            - Load Balance         - Backend Logic</code></pre>
+                    </div>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-hybrid">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-hybrid">server {
+    listen 80;
+    server_name ejemplo.com;
+
+    # Archivos estáticos (nginx)
+    location ~* \.(jpg|jpeg|png|gif|ico|css|js)$ {
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Backend (apache)
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="errores" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> Errores Comunes y Soluciones</h2>
+            
+            <div class="error-tabs">
+                <button class="tab-btn active" data-tab="nginx-errors">Nginx</button>
+                <button class="tab-btn" data-tab="apache-errors">Apache</button>
+            </div>
+
+            <div class="tab-content active" id="nginx-errors">
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span class="error-code">502 Bad Gateway</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Causa:</strong> Nginx no puede comunicarse con el backend (PHP-FPM, proxy, etc.)</p>
+                            <div class="solution">
+                                <h4>Solución:</h4>
+                                <ol>
+                                    <li>Verificar que el servicio backend esté corriendo:
+                                        <pre><code>sudo systemctl status php-fpm
+sudo systemctl status nginx</code></pre>
+                                    </li>
+                                    <li>Revisar la configuración de fastcgi_pass:
+                                        <pre><code>location ~ \.php$ {
+    fastcgi_pass unix:/var/run/php/php-fpm.sock;
+    # Verificar que el path del socket sea correcto
+}</code></pre>
+                                    </li>
+                                    <li>Verificar permisos del socket:
+                                        <pre><code>sudo chown www-data:www-data /var/run/php/php-fpm.sock
+sudo chmod 660 /var/run/php/php-fpm.sock</code></pre>
+                                    </li>
+                                    <li>Reiniciar servicios:
+                                        <pre><code>sudo systemctl restart php-fpm
+sudo systemctl restart nginx</code></pre>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span class="error-code">504 Gateway Timeout</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Causa:</strong> El backend tardó más de lo permitido en responder.</p>
+                            <div class="solution">
+                                <h4>Solución:</h4>
+                                <ol>
+                                    <li>Aumentar los timeouts en nginx.conf:
+                                        <pre><code>location / {
+    proxy_connect_timeout 300;
+    proxy_send_timeout 300;
+    proxy_read_timeout 300;
+    fastcgi_read_timeout 300;
+}</code></pre>
+                                    </li>
+                                    <li>Optimizar la aplicación backend</li>
+                                    <li>Verificar logs:
+                                        <pre><code>sudo tail -f /var/log/nginx/error.log</code></pre>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span class="error-code">nginx: [emerg] bind() to failed</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Causa:</strong> El puerto ya está en uso por otro proceso.</p>
+                            <div class="solution">
+                                <h4>Solución:</h4>
+                                <ol>
+                                    <li>Identificar qué proceso usa el puerto:
+                                        <pre><code>sudo lsof -i :80
+sudo netstat -tulpn | grep :80</code></pre>
+                                    </li>
+                                    <li>Detener el proceso conflicting:
+                                        <pre><code>sudo systemctl stop apache2  # si es Apache
+sudo systemctl stop nginx</code></pre>
+                                    </li>
+                                    <li>O usar un puerto diferente:
+                                        <pre><code>server {
+    listen 8080;
+    # ...
+}</code></pre>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span class="error-code">Permission Denied</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Causa:</strong> Nginx no tiene permisos para acceder a archivos o directorios.</p>
+                            <div class="solution">
+                                <h4>Solución:</h4>
+                                <ol>
+                                    <li>Verificar propietario y permisos:
+                                        <pre><code>ls -la /var/www/html/
+sudo chown -R www-data:www-data /var/www/html/
+sudo chmod -R 755 /var/www/html/</code></pre>
+                                    </li>
+                                    <li>Verificar SELinux (CentOS):
+                                        <pre><code>sudo setsebool -P httpd_read_user_content 1
+sudo setsebool -P httpd_can_network_connect 1</code></pre>
+                                    </li>
+                                    <li>Verificar contexto de seguridad:
+                                        <pre><code>sudo chcon -R -t httpd_sys_content_t /var/www/html/</code></pre>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="apache-errors">
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span class="error-code">Permission Denied</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Causa:</strong> Apache no tiene permisos para acceder al documento root.</p>
+                            <div class="solution">
+                                <h4>Solución:</h4>
+                                <ol>
+                                    <li>Verificar permisos:
+                                        <pre><code>ls -la /var/www/html/
+sudo chown -R www-data:www-data /var/www/html/
+sudo chmod -R 755 /var/www/html/</code></pre>
+                                    </li>
+                                    <li>Verificar configuración de Directory:
+                                        <pre><code>&lt;Directory "/var/www/html"&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+&lt;/Directory&gt;</code></pre>
+                                    </li>
+                                    <li>Verificar SELinux:
+                                        <pre><code>sudo setsebool -P httpd_read_user_content 1</code></pre>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span class="error-code">.htaccess not working</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Causa:</strong> AllowOverride está deshabilitado.</p>
+                            <div class="solution">
+                                <h4>Solución:</h4>
+                                <ol>
+                                    <li>Habilitar AllowOverride:
+                                        <pre><code>&lt;Directory /var/www/html&gt;
+    AllowOverride All
+&lt;/Directory&gt;</code></pre>
+                                    </li>
+                                    <li>Habilitar módulo rewrite:
+                                        <pre><code>sudo a2enmod rewrite
+sudo systemctl restart apache2</code></pre>
+                                    </li>
+                                    <li>Verificar que el archivo se llame .htaccess (con punto al inicio)</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span class="error-code">Address already in use</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Causa:</strong> El puerto 80 o 443 está siendo usado por otro proceso.</p>
+                            <div class="solution">
+                                <h4>Solución:</h4>
+                                <ol>
+                                    <li>Identificar el proceso:
+                                        <pre><code>sudo lsof -i :80
+sudo netstat -tulpn | grep :80</code></pre>
+                                    </li>
+                                    <li>Detener el proceso conflicting o cambiar puerto en Apache:
+                                        <pre><code># En httpd.conf o ports.conf
+Listen 8080</code></pre>
+                                    </li>
+                                    <li>Reiniciar Apache:
+                                        <pre><code>sudo systemctl restart apache2</code></pre>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span class="error-code">Server reached MaxRequestWorkers</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Causa:</strong> Se alcanzó el límite máximo de procesos hijos.</p>
+                            <div class="solution">
+                                <h4>Solución:</h4>
+                                <ol>
+                                    <li>Incremtar MaxRequestWorkers en mpm_prefork.conf:
+                                        <pre><code>&lt;IfModule mpm_prefork_module&gt;
+    MaxRequestWorkers 150
+    MaxConnectionsPerChild 0
+&lt;/IfModule&gt;</code></pre>
+                                    </li>
+                                    <li>O usar mpm_event o mpm_worker:
+                                        <pre><code>sudo a2dismod mpm_prefork
+sudo a2enmod mpm_event
+sudo systemctl restart apache2</code></pre>
+                                    </li>
+                                    <li>Optimizar la aplicación para reducir carga</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seguridad" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> Seguridad</h2>
+            
+            <div class="config-tabs">
+                <button class="tab-btn active" data-tab="nginx-security">Nginx</button>
+                <button class="tab-btn" data-tab="apache-security">Apache</button>
+            </div>
+
+            <div class="tab-content active" id="nginx-security">
+                <div class="config-section">
+                    <h3>Headers de Seguridad</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-headers">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-headers">server {
+    # Headers de seguridad
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Content-Security-Policy "default-src 'self';" always;
+    
+    # HSTS (HTTP Strict Transport Security)
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Rate Limiting (Protección contra ataques)</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-rate-limit">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-rate-limit">http {
+    # Definir zona de rate limiting
+    limit_req_zone $binary_remote_addr zone=mylimit:10m rate=10r/s;
+    
+    server {
+        # Aplicar limite a /api/
+        location /api/ {
+            limit_req zone=mylimit burst=20 nodelay;
+        }
+        
+        # Limitar conexiones por IP
+        limit_conn_zone $binary_remote_addr zone=addr:10m;
+        
+        location / {
+            limit_conn addr 10;
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Restricción de Acceso por IP</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-ip-restrict">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-ip-restrict">location /admin/ {
+    # Permitir solo IPs específicas
+    allow 192.168.1.0/24;
+    allow 10.0.0.0/8;
+    deny all;
+    
+    # Requiere autenticación básica
+    auth_basic "Área Restringida";
+    auth_basic_user_file /etc/nginx/.htpasswd;
+}
+
+# Bloquear IPs maliciosas
+location / {
+    # Bloquear scanner conocido
+    if ($http_user_agent ~* "badbot|scanner") {
+        return 403;
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>SSL/TLS Avanzado</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx-ssl-advanced.conf</span>
+                            <button class="copy-btn" data-code="nginx-ssl-advanced">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-ssl-advanced">server {
+    listen 443 ssl http2;
+    server_name ejemplo.com;
+
+    # Certificados
+    ssl_certificate /etc/letsencrypt/live/ejemplo.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ejemplo.com/privkey.pem;
+    
+    # Configuración SSL segura
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_ciphers 'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384';
+    
+    # OCSP Stapling
+    ssl_stapling on;
+    ssl_stapling_verify on;
+    resolver 8.8.8.8 8.8.4.4 valid=300s;
+    resolver_timeout 5s;
+    
+    # Sesiones seguras
+    ssl_session_timeout 1d;
+    ssl_session_cache shared:SSL:50m;
+    ssl_session_tickets off;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="apache-security">
+                <div class="config-section">
+                    <h3>Headers de Seguridad con mod_headers</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">httpd.conf</span>
+                            <button class="copy-btn" data-code="apache-headers">Copiar</button>
+                        </div>
+                        <pre><code id="apache-headers"># Habilitar mod_headers
+LoadModule headers_module modules/mod_headers
+
+# Headers en Virtual Host
+&lt;VirtualHost *:80&gt;
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set Content-Security-Policy "default-src 'self';"
+&lt;/VirtualHost&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Restricción de Acceso</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">.htaccess</span>
+                            <button class="copy-btn" data-code="apache-access">Copiar</button>
+                        </div>
+                        <pre><code id="apache-access"># Restringir por IP
+Order deny,allow
+Deny from all
+Allow from 192.168.1.0/24
+Allow from 10.0.0.0/8
+
+# Autenticación básica
+AuthType Basic
+AuthName "Área Restringida"
+AuthUserFile /var/www/.htpasswd
+Require valid-user
+
+# Proteger archivos
+&lt;Files ".env"&gt;
+    Order allow,deny
+    Deny from all
+&lt;/Files&gt;
+
+# Bloquear User-Agents
+SetEnvIf User-Agent "badbot" badbot
+SetEnvIf User-Agent "scanner" badbot
+&lt;Location /&gt;
+    Order Allow,Deny
+    Deny from env=badbot
+&lt;/Location&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Rate Limiting con mod_ratelimit</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">httpd.conf</span>
+                            <button class="copy-btn" data-code="apache-rate-limit">Copiar</button>
+                        </div>
+                        <pre><code id="apache-rate-limit"># Habilitar mod_ratelimit
+LoadModule ratelimit_module modules/mod_ratelimit
+
+# Limitar ancho de banda a 1MB/s
+&lt;Location /&gt;
+    SetOutputFilter RATE_LIMIT
+    SetEnv rate-limit 1024
+    SetEnv rate-initial-burst 512
+&lt;/Location&gt;
+
+# Limitar requests específicos
+&lt;IfModule mod_reqtimeout&gt;
+    RequestReadTimeout header=20-40,MinRate=500 body=20,MinRate=500
+&lt;/IfModule&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>SSL/TLS Seguro</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">ssl.conf</span>
+                            <button class="copy-btn" data-code="apache-ssl-secure">Copiar</button>
+                        </div>
+                        <pre><code id="apache-ssl-secure">&lt;VirtualHost *:443&gt;
+    ServerName ejemplo.com
+    
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/ejemplo.com/cert.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/ejemplo.com/privkey.pem
+    SSLCertificateChainFile /etc/letsencrypt/live/ejemplo.com/chain.pem
+    
+    # Protocolos seguros
+    SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
+    
+    # Cifrados seguros
+    SSLCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256
+    SSLHonorCipherOrder on
+    
+    # HSTS
+    Header always set Strict-Transport-Security "max-age=31536000"
+    
+    # OCSP Stapling
+    SSLUseStapling on
+    SSLStaplingCache "shmcb:ssl_stapling(32768)"
+&lt;/VirtualHost&gt;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="optimizacion" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> Rendimiento y Optimización</h2>
+            
+            <div class="config-tabs">
+                <button class="tab-btn active" data-tab="nginx-optimize">Nginx</button>
+                <button class="tab-btn" data-tab="apache-optimize">Apache</button>
+            </div>
+
+            <div class="tab-content active" id="nginx-optimize">
+                <div class="config-section">
+                    <h3>Compresión Gzip</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-gzip">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-gzip">http {
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_min_length 256;
+    gzip_types 
+        text/plain
+        text/css
+        text/xml
+        application/json
+        application/javascript
+        application/xml
+        application/xml+rss
+        text/javascript
+        image/svg+xml;
+    
+    # No comprimir estos tipos
+    gzip_disable "msie6";
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Cache de Contenido Estático</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-cache">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-cache">server {
+    # Cache para archivos estáticos
+    location ~* \.(jpg|jpeg|png|gif|ico|css|js|svg|woff|woff2|ttf|eot)$ {
+        expires 30d;
+        add_header Cache-Control "public, no-transform";
+        access_log off;
+    }
+    
+    # Cache para HTML (con ETags)
+    location ~* \.html$ {
+        expires -1;
+        add_header Cache-Control "no-store, no-cache, must-revalidate";
+    }
+    
+    # Proxy cache para contenido dinámico
+    proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=my_cache:10m 
+                     max_size=100m inactive=60m use_temp_path=off;
+    
+    location / {
+        proxy_cache my_cache;
+        proxy_cache_valid 200 60m;
+        proxy_cache_valid 404 1m;
+        proxy_cache_use_stale error timeout http_500 http_502 http_503 http_504;
+        add_header X-Cache-Status $upstream_cache_status;
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Worker Connections y Tuning</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-tuning">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-tuning">user www-data;
+worker_processes auto;  # auto = número de CPUs
+worker_rlimit_nofile 65535;
+
+events {
+    worker_connections 4096;
+    use epoll;          # Linux específico
+    multi_accept on;
+}
+
+http {
+    # Buffer sizes optimizados
+    client_body_buffer_size 128k;
+    client_max_body_size 10m;
+    client_header_buffer_size 1k;
+    large_client_header_buffers 4 16k;
+    
+    # Timeouts
+    client_body_timeout 12;
+    client_header_timeout 12;
+    keepalive_timeout 15;
+    send_timeout 10;
+    
+    # Sendfile y TCP
+    sendfile on;
+    tcp_nopush on;
+    tcp_nodelay on;
+    
+    # Open file cache
+    open_file_cache max=10000 inactive=30s;
+    open_file_cache_min_uses 2;
+    open_file_cache_valid 60s;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Keepalive y Upstream</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">nginx.conf</span>
+                            <button class="copy-btn" data-code="nginx-keepalive">Copiar</button>
+                        </div>
+                        <pre><code id="nginx-keepalive">http {
+    # Upstream con keepalive
+    upstream backend {
+        server 127.0.0.1:3000;
+        server 127.0.0.1:3001;
+        keepalive 32;  # Conexiones keepalive
+    }
+    
+    server {
+        # Configuración de keepalive para el cliente
+        keepalive_timeout 65;
+        keepalive_requests 100;
+        
+        location /api/ {
+            proxy_pass http://backend;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            
+            # Timeouts para upstream
+            proxy_connect_timeout 60s;
+            proxy_send_timeout 60s;
+            proxy_read_timeout 60s;
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="apache-optimize">
+                <div class="config-section">
+                    <h3>Compresión con mod_deflate</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">httpd.conf</span>
+                            <button class="copy-btn" data-code="apache-deflate">Copiar</button>
+                        </div>
+                        <pre><code id="apache-deflate"># Habilitar mod_deflate
+LoadModule deflate_module modules/mod_deflate
+
+# Comprimir salida
+AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css 
+AddOutputFilterByType DEFLATE application/javascript application/json 
+AddOutputFilterByType DEFLATE application/xml application/xml+rss
+
+# Nivel de compresión (1-9)
+DeflateCompressionLevel 6
+
+# Excluir navegadores antiguos
+BrowserMatch ^Mozilla/4 gzip-only-text/html
+BrowserMatch ^Mozilla/4\.0[678] no-gzip
+BrowserMatch \bMSIE !no-gzip !gzip-only-text/html</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Cache con mod_cache</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">httpd.conf</span>
+                            <button class="copy-btn" data-code="apache-cache">Copiar</button>
+                        </div>
+                        <pre><code id="apache-cache"># Habilitar módulos de cache
+LoadModule cache_module modules/mod_cache
+LoadModule cache_disk_module modules/mod_cache_disk
+
+# Configurar cache en memoria
+CacheEnable mem /static
+CacheEnable disk /images
+CacheRoot /var/cache/apache2
+
+# Headers de cache
+&lt;Location /static/&gt;
+    CacheEnable disk
+    CacheHeader On
+    CacheDefaultExpire 3600
+    CacheMaxExpire 86400
+    CacheIgnoreCacheControl Private
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript
+&lt;/Location&gt;
+
+# ETags
+FileETag MTime Size</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>MPM Tuning (Event/Worker vs Prefork)</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">mpm_event.conf</span>
+                            <button class="copy-btn" data-code="apache-mpm">Copiar</button>
+                        </div>
+                        <pre><code id="apache-mpm">&lt;IfModule mpm_event_module&gt;
+    StartServers             4
+    MinSpareThreads         75
+    MaxSpareThreads         250
+    ThreadLimit             64
+    ThreadsPerChild         25
+    MaxRequestWorkers       400
+    MaxConnectionsPerChild   0
+&lt;/IfModule&gt;
+
+# Configuración alternativa (mpm_prefork para PHP)
+# &lt;IfModule mpm_prefork_module&gt;
+#     StartServers             5
+#     MinSpareServers          5
+#     MaxSpareServers         10
+#     MaxRequestWorkers       150
+#     MaxConnectionsPerChild    0
+# &lt;/IfModule&gt;
+
+# Enable: sudo a2dismod mpm_prefork && sudo a2enmod mpm_event</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>KeepAlive y Timeouts</h3>
+                    <div class="code-card">
+                        <div class="code-header">
+                            <span class="lang-label">httpd.conf</span>
+                            <button class="copy-btn" data-code="apache-keepalive">Copiar</button>
+                        </div>
+                        <pre><code id="apache-keepalive"># KeepAlive
+KeepAlive On
+MaxKeepAliveRequests 100
+KeepAliveTimeout 5
+
+# Timeouts
+Timeout 300
+ProxyTimeout 60
+
+# Módulos de optimización
+LoadModule slotmem_shm_module modules/mod_slotmem_shm.so
+LoadModule socache_shmcb_module modules/mod_socache_shmcb.so
+
+# SSL Session Cache
+SSLSessionCache "shmcb:ssl_session_cache(51200)"
+SSLSessionCacheTimeout 300</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comandos" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> Comandos Esenciales</h2>
+            
+            <div class="commands-grid">
+                <div class="commands-card">
+                    <h3>🐀 Nginx</h3>
+                    <div class="commands-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Acción</th>
+                                    <th>Comando</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Instalar</td>
+                                    <td><code>sudo apt install nginx</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Iniciar</td>
+                                    <td><code>sudo systemctl start nginx</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Detener</td>
+                                    <td><code>sudo systemctl stop nginx</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Reiniciar</td>
+                                    <td><code>sudo systemctl restart nginx</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Recargar config</td>
+                                    <td><code>sudo nginx -s reload</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Ver estado</td>
+                                    <td><code>sudo systemctl status nginx</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Test config</td>
+                                    <td><code>sudo nginx -t</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Habilitar inicio</td>
+                                    <td><code>sudo systemctl enable nginx</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Ver versión</td>
+                                    <td><code>nginx -v</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Logs error</td>
+                                    <td><code>sudo tail -f /var/log/nginx/error.log</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Logs acceso</td>
+                                    <td><code>sudo tail -f /var/log/nginx/access.log</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Ver procesos</td>
+                                    <td><code>ps aux | grep nginx</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="commands-card">
+                    <h3>🐦 Apache</h3>
+                    <div class="commands-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Acción</th>
+                                    <th>Comando</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Instalar</td>
+                                    <td><code>sudo apt install apache2</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Iniciar</td>
+                                    <td><code>sudo systemctl start apache2</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Detener</td>
+                                    <td><code>sudo systemctl stop apache2</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Reiniciar</td>
+                                    <td><code>sudo systemctl restart apache2</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Recargar config</td>
+                                    <td><code>sudo systemctl reload apache2</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Ver estado</td>
+                                    <td><code>sudo systemctl status apache2</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Test config</td>
+                                    <td><code>sudo apachectl configtest</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Habilitar inicio</td>
+                                    <td><code>sudo systemctl enable apache2</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Ver versión</td>
+                                    <td><code>apache2 -v</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Logs error</td>
+                                    <td><code>sudo tail -f /var/log/apache2/error.log</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Logs acceso</td>
+                                    <td><code>sudo tail -f /var/log/apache2/access.log</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Ver procesos</td>
+                                    <td><code>ps aux | grep apache2</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="config-section" style="margin-top: 40px;">
+                <h3>🛠️ Comandos Útiles de Troubleshooting</h3>
+                <div class="code-card">
+                    <div class="code-header">
+                        <span class="lang-label">troubleshooting.sh</span>
+                        <button class="copy-btn" data-code="troubleshoot">Copiar</button>
+                    </div>
+                    <pre><code id="troubleshoot"># Ver puertos en uso
+sudo netstat -tulpn | grep -E ':(80|443) '
+
+# Ver conexiones activas
+sudo ss -tuln
+
+# Ver configuración activa
+sudo nginx -T
+
+# Ver módulos cargados (Apache)
+apache2ctl -M
+
+# Habilitar módulo (Apache)
+sudo a2enmod rewrite
+sudo a2enmod ssl
+
+# Ver uso de memoria
+ps aux --sort=-%mem | head -10
+
+# Ver procesos por puerto
+sudo lsof -i :80
+
+# Test de rendimiento con curl
+curl -o /dev -s -w "Tiempo: %{time_total}s\n" http://localhost/
+
+# Ver certificados SSL
+openssl s_client -connect localhost:443 -showcerts</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="recursos" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> Recursos Adicionales</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3>📚 Documentación Oficial</h3>
+                    <ul>
+                        <li>
+                            <a href="https://nginx.org/en/docs/" target="_blank" rel="noopener">
+                                <span class="resource-icon">🐀</span> Nginx Documentation
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://httpd.apache.org/docs/" target="_blank" rel="noopener">
+                                <span class="resource-icon">🐦</span> Apache HTTP Server Docs
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://nginx.com/resources/wiki/" target="_blank" rel="noopener">
+                                <span class="resource-icon">📖</span> Nginx Wiki
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://httpd.apache.org/docs/2.4/" target="_blank" rel="noopener">
+                                <span class="resource-icon">📖</span> Apache 2.4 Docs
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3>🔧 Herramientas Online</h3>
+                    <ul>
+                        <li>
+                            <a href="https://nginx.github.io/nginx-nginx-utils/nginx-nginx-utils-1.0.tar.gz" target="_blank" rel="noopener">
+                                <span class="resource-icon">🔍</span> Test Config Nginx
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener">
+                                <span class="resource-icon">🔒</span> SSL Server Test
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://securityheaders.com/" target="_blank" rel="noopener">
+                                <span class="resource-icon">🛡️</span> Security Headers Test
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.whatsmyip.org/http-headers-check/" target="_blank" rel="noopener">
+                                <span class="resource-icon">📋</span> Check HTTP Headers
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3>📖 Libros Recomendados</h3>
+                    <ul>
+                        <li>
+                            <span class="resource-icon">📕</span> 
+                            <strong>"Nginx From Beginner to Pro"</strong> - Thomas Uphill
+                        </li>
+                        <li>
+                            <span class="resource-icon">📕</span> 
+                            <strong>"The Apache Modules Book"</strong> - Nick Kew
+                        </li>
+                        <li>
+                            <span class="resource-icon">📕</span> 
+                            <strong>"Linux Server Security"</strong> - Michael D. Bauer
+                        </li>
+                        <li>
+                            <span class="resource-icon">📕</span> 
+                            <strong>"High Performance Browser Networking"</strong> - Ilya Grigorik
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3>🎓 Tutoriales y Cursos</h3>
+                    <ul>
+                        <li>
+                            <a href="https://www.digitalocean.com/community/tutorials" target="_blank" rel="noopener">
+                                <span class="resource-icon">🌊</span> DigitalOcean Tutorials
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://serverfault.com/" target="_blank" rel="noopener">
+                                <span class="resource-icon">❓</span> ServerFault Q&A
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://stackoverflow.com/search?q=nginx" target="_blank" rel="noopener">
+                                <span class="resource-icon">💬</span> Stack Overflow
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.nginx.com/resources/wiki/start/" target="_blank" rel="noopener">
+                                <span class="resource-icon">📚</span> Nginx Learning Center
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="bracket">&gt;</span> Preguntas Frecuentes</h2>
+            
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cuál es más rápido, Nginx o Apache?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Nginx es generalmente más rápido</strong> para contenido estático debido a su arquitectura event-driven que maneja miles de conexiones simultáneas con pocos recursos. Para contenido dinámico (PHP, Python, etc.), la diferencia es mínima. En aplicaciones web modernas, ambos pueden ofrecer rendimiento similar si están bien configurados.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Puedo usar ambos servidores juntos?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Sí, es una práctica común y recomendada</strong> para muchos escenarios. La configuración típica es:</p>
+                        <ul>
+                            <li><strong>Nginx</strong> como servidor frontal (puerto 80/443): maneja SSL, sirve archivos estáticos, hace proxy del tráfico dinámico</li>
+                            <li><strong>Apache</strong> como backend (puerto 8080): procesa PHP mediante mod_php o PHP-FPM, usa .htaccess</li>
+                        </ul>
+                        <p>Esto combina las fortalezas de ambos: rendimiento de Nginx y flexibilidad de Apache.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cómo elijo entre Nginx y Apache?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Usa Nginx si:</strong></p>
+                        <ul>
+                            <li>Esperas alto tráfico</li>
+                            <li>Necesitas proxy reverso o load balancing</li>
+                            <li>Sirves principalmente contenido estático</li>
+                            <li>Recursos del servidor son limitados</li>
+                        </ul>
+                        <p><strong>Usa Apache si:</strong></p>
+                        <ul>
+                            <li>Usas shared hosting</li>
+                            <li>Necesitas .htaccess</li>
+                            <li>Trabajas con aplicaciones legacy</li>
+                            <li>Prefieres mayor documentación y módulos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Nginx soporta .htaccess?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>No de forma nativa.</strong> Nginx no soporta archivos .htaccess porque no tiene el módulo equivalente. Toda la configuración debe hacerse en los archivos de configuración del servidor (nginx.conf o archivos de server blocks).</p>
+                        <p>Esto es técnicamente más eficiente ya que Nginx no necesita buscar y procesar archivos .htaccess en cada solicitud, pero significa que no puedes cambiar configuración por directorio sin acceder al servidor.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cuál consume menos RAM?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Nginx consume significativamente menos RAM</strong> gracias a su arquitectura event-driven que usa un solo hilo para manejar múltiples conexiones. Apache con MPM prefork crea un proceso separado por cada conexión, lo que puede elevar rapidamente el uso de memoria bajo carga.</p>
+                        <p>En un servidor con 1000 conexiones simultáneas, Nginx podría usar ~50MB mientras Apache podría usar 500MB+.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cómo hacer redirect en Nginx?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Redirect 301 (permanente):</strong></p>
+                        <pre><code>return 301 https://$host$request_uri;</code></pre>
+                        <p><strong>Redirect 302 (temporal):</strong></p>
+                        <pre><code>return 302 https://$host$request_uri;</code></pre>
+                        <p><strong>Redirect con rewrite:</strong></p>
+                        <pre><code>rewrite ^/old-page$ /new-page permanent;
+rewrite ^/blog/(.*)$ /news/$1 redirect;</code></pre>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cómo hacer redirect en Apache?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Usando mod_rewrite en .htaccess:</strong></p>
+                        <pre><code>Redirect 301 /old-page https://ejemplo.com/new-page
+Redirect 302 /temp-page https://ejemplo.com/temp-new</code></pre>
+                        <p><strong>Con rewrite:</strong></p>
+                        <pre><code>RewriteEngine On
+RewriteRule ^old-page$ /new-page [R=301,L]
+RewriteRule ^blog/(.*)$ /news/$1 [R=302,L]</code></pre>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Qué es un Virtual Host en Apache?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Un <strong>Virtual Host</strong> es una configuración que permite servir múltiples sitios web desde un solo servidor Apache. Cada Virtual Host tiene su propio:</p>
+                        <ul>
+                            <li>Domain name (ServerName)</li>
+                            <li>Document Root (donde están los archivos)</li>
+                            <li>Logs separados</li>
+                            <li>Configuraciones específicas</li>
+                        </ul>
+                        <pre><code>&lt;VirtualHost *:80&gt;
+    ServerName ejemplo.com
+    DocumentRoot /var/www/ejemplo.com
+&lt;/VirtualHost&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Qué es un Server Block en Nginx?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Un <strong>Server Block</strong> en Nginx cumple la misma función que un Virtual Host en Apache. Define la configuración para un dominio específico.</p>
+                        <pre><code>server {
+    listen 80;
+    server_name ejemplo.com;
+    root /var/www/ejemplo.com;
+    
+    location / {
+        # configuración
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cómo configurar SSL en Nginx?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Con Let's Encrypt (recomendado):</strong></p>
+                        <pre><code>sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d ejemplo.com -d www.ejemplo.com</code></pre>
+                        <p><strong>Manual con certificados propios:</strong></p>
+                        <pre><code>server {
+    listen 443 ssl;
+    server_name ejemplo.com;
+    
+    ssl_certificate /path/to/cert.pem;
+    ssl_certificate_key /path/to/key.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    
+    # resto de configuración
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cómo configurar SSL en Apache?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Con Let's Encrypt (recomendado):</strong></p>
+                        <pre><code>sudo apt install certbot python3-certbot-apache
+sudo certbot --apache -d ejemplo.com -d www.ejemplo.com</code></pre>
+                        <p><strong>Manual:</strong></p>
+                        <pre><code>&lt;VirtualHost *:443&gt;
+    ServerName ejemplo.com
+    SSLEngine on
+    SSLCertificateFile /path/to/cert.pem
+    SSLCertificateKeyFile /path/to/key.pem
+&lt;/VirtualHost&gt;</code></pre>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cuál es mejor para WordPress?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Depende del escenario:</strong></p>
+                        <p><strong>Nginx</strong> es mejor para:</p>
+                        <ul>
+                            <li>Sitios de alto tráfico</li>
+                            <li>Servidores con recursos limitados</li>
+                            <li>Configuración de cache avanzada (WPG Super Cache, WP Rocket)</li>
+                        </ul>
+                        <p><strong>Apache</strong> es mejor para:</p>
+                        <ul>
+                            <li>Usar plugins que requieren .htaccess</li>
+                            <li>Shared hosting</li>
+                            <li>Desarrollo local o sitios pequeños</li>
+                        </ul>
+                        <p>La <strong>configuración híbrida</strong> (Nginx front + Apache/PHP-FPM back) es excelente para WordPress.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cómo hacer proxy_pass en Nginx?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Proxy básico a otro servidor:</strong></p>
+                        <pre><code>location / {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}</code></pre>
+                        <p><strong>Proxy a un grupo de servidores (load balancing):</strong></p>
+                        <pre><code>upstream backend {
+    server 127.0.0.1:3000;
+    server 127.0.0.1:3001;
+    server 127.0.0.1:3002;
+}
+
+location / {
+    proxy_pass http://backend;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>$ ¿Cómo usar mod_rewrite en Apache?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>1. Habilitar el módulo:</strong></p>
+                        <pre><code>sudo a2enmod rewrite
+sudo systemctl restart apache2</code></pre>
+                        <p><strong>2. Configurar en .htaccess:</strong></p>
+                        <pre><code>RewriteEngine On
+RewriteBase /
+
+# URL amigable
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?/$1 [L]
+
+# Forzar HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&lt;nginx_APACHE&gt; - Guía Definitiva</p>
+            <p class="footer-note">Edita, aprende, contribuye. El conocimiento es libre.</p>
+        </div>
+    </footer>
+
+    <button id="to-top" class="to-top" aria-label="Volver arriba">
+        <span>↑</span>
+    </button>
+
+    <button id="refresh-cache" class="refresh-cache" aria-label="Refrescar sin caché" title="Refrescar sin caché">
+        <span>↻</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
